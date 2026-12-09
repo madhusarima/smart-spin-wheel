@@ -38,7 +38,9 @@ function isHttpsRequest(): bool {
 
 function resolveBaseUrl(?string $configuredBase): string {
     $cfg = trim((string)($configuredBase ?? ''));
-    if ($cfg !== '') {
+    // Only trust a configured base that is a real http(s) URL. A wrong value (e.g. a phone number typed
+    // into the wrong field) would otherwise produce QR links that open nothing — fall back to auto-detect.
+    if ($cfg !== '' && preg_match('#^https?://[^\s/]+#i', $cfg)) {
         return rtrim($cfg, '/');
     }
     $scheme = isHttpsRequest() ? 'https' : 'http';
@@ -1243,6 +1245,9 @@ try {
                 $pubUrl = array_key_exists('publicBaseUrl', $body)
                     ? rtrim(trim((string)$body['publicBaseUrl']), '/')
                     : (string)$cur['public_base_url'];
+                if ($pubUrl !== '' && !preg_match('#^https?://[^\s/]+#i', $pubUrl)) {
+                    respond(['error' => 'Public Base URL must start with https:// (or leave it blank). Phone numbers go in the WhatsApp Number field.'], 400);
+                }
                 $bilingual = array_key_exists('bilingualTelugu', $body)
                     ? ((bool)$body['bilingualTelugu'] ? 1 : 0)
                     : (int)$cur['bilingual_telugu'];
