@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="theme-color" content="#FFFBF2" />
-  <title>Abhyasa Vidyalayam Fun Spin Wheel</title>
+  <title>Vijayawada Book Festival 2026 — Abhyasa Vidyalayam</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="stylesheet" href="./assets/app.css" />
 </head>
@@ -14,12 +14,11 @@
   <div class="kiosk-shell">
     <!-- Top Exhibition Header (Secret 5-tap trigger opens Organiser Admin Panel) -->
     <header class="kiosk-header">
-      <button type="button" id="secret-admin-trigger" class="brand-pill" aria-label="Abhyasa Vidyalayam Fun Spin Wheel">
-        <span class="brand-icon" aria-hidden="true">📖</span>
-        <span>
-          <span id="event-title" class="brand-title" style="display:block;">Abhyasa Vidyalayam Fun Spin Wheel</span>
-          <span class="brand-sub" style="display:block;">Every Spin Wins a Gift!</span>
-        </span>
+      <!-- The festival banner is also the hidden Organiser Admin trigger: tap it 5 times quickly (or Ctrl+Shift+A) -->
+      <button type="button" id="secret-admin-trigger" class="festival-banner" aria-label="Vijayawada Book Festival 2026">
+        <span class="festival-icon" aria-hidden="true">📚</span>
+        <span class="festival-text">Vijayawada Book Festival 2026</span>
+        <span class="festival-icon" aria-hidden="true">📚</span>
       </button>
     </header>
 
@@ -53,41 +52,19 @@
 
         <div id="spin-error" class="error-pill hidden" role="alert"></div>
 
-        <!-- Title banner right above the QR / welcome card (shown on TV / monitor layout) -->
-        <div class="stage-title" aria-hidden="true">
-          <span class="stage-title-top">Abhyasa Vidyalayam</span>
-          <span class="stage-title-main">Fun Spin Wheel</span>
+        <!-- Organiser block right above the QR / welcome card -->
+        <div class="stage-title">
+          <span class="stage-title-top">Organized by</span>
+          <span class="stage-title-main">Abhyasa Vidyalayam</span>
+          <span class="stage-title-tag">Where Learning is a Joyful Experience</span>
         </div>
 
         <div id="welcome-card" class="card-panel">
           <span class="pill-tag pill-emerald">🎁 Everyone Wins a Prize!</span>
-          <h1 id="welcome-heading" class="welcome-title">Spin &amp; Win Your Book Exhibition Gift!</h1>
+          <h1 id="welcome-heading" class="welcome-title">Spin &amp; Win Your Book Festival Gift!</h1>
           <p id="welcome-desc" class="welcome-desc">
             Tap the big red button to spin the wheel. Every child walks away with a gift!
           </p>
-          <div class="step-list">
-            <div class="step-row">
-              <div class="step-badge">1</div>
-              <div>
-                <div class="step-title">Tap Spin on this screen</div>
-                <div class="step-desc">Watch the wheel stop on your prize.</div>
-              </div>
-            </div>
-            <div class="step-row">
-              <div class="step-badge">2</div>
-              <div>
-                <div class="step-title">Scan the QR code with your phone</div>
-                <div class="step-desc">WhatsApp opens automatically with your gift message!</div>
-              </div>
-            </div>
-            <div class="step-row">
-              <div class="step-badge">3</div>
-              <div>
-                <div class="step-title">Tap Send on WhatsApp &amp; collect!</div>
-                <div class="step-desc">Show your WhatsApp message at the gift counter.</div>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div id="result-card" class="card-panel win-card card-enter hidden">

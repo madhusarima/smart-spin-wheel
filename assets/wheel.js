@@ -395,7 +395,7 @@
     const kioskMain = document.getElementById('kiosk-main');
     if (kioskMain) kioskMain.dataset.phase = phase; // lets CSS compact the right panel during results
     // header title is fixed: "Abhyasa Vidyalayam Fun Spin Wheel" (the Admin event title is still used in WhatsApp messages)
-    document.title = 'Abhyasa Vidyalayam Fun Spin Wheel';
+    document.title = 'Vijayawada Book Festival 2026 — Abhyasa Vidyalayam';
 
     spinBtn.classList.remove('is-spinning', 'is-locked');
     if (visitorNameInput) {
@@ -407,7 +407,7 @@
       spinBtnTe.classList.toggle('hidden', !te);
       welcomeCard.classList.remove('hidden');
       resultCard.classList.add('hidden');
-      welcomeHeading.textContent = 'Spin & Win Your Book Exhibition Gift!';
+      welcomeHeading.textContent = 'Spin & Win Your Book Festival Gift!';
       welcomeDesc.textContent = 'Tap the big red button to spin the wheel. Every child walks away with a gift!';
     } else if (phase === 'spinning') {
       spinBtn.disabled = true;

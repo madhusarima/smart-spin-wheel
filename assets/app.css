@@ -1074,11 +1074,53 @@ button, a, [role="button"] {
   .kiosk-header .brand-pill { padding: clamp(6px, 0.8vh, 12px) clamp(18px, 1.6vw, 36px) clamp(6px, 0.8vh, 12px) clamp(8px, 0.7vw, 14px); }
 }
 
-/* Shorter TV/monitor screens (e.g. 1366x768, 1600x900, 1280x720): compact the idle welcome card so it never gets cut off */
-@media (min-width: 900px) and (orientation: landscape) and (max-height: 960px) {
-  .welcome-desc, .step-desc { display: none; }
-  .welcome-title { font-size: clamp(20px, 1.9vw, 30px); margin: 6px 0; }
-  .step-list { gap: 6px; }
-  .step-row { padding: 6px 10px; }
-  .card-panel { padding: 12px 14px; }
+/* =========================================================================
+   Festival banner (above the wheel) + organiser block (above the QR card)
+   ========================================================================= */
+.kiosk-header { flex-direction: column; align-items: center; gap: 6px; }
+.festival-banner {
+  display: inline-flex; align-items: center; gap: 12px; max-width: 100%;
+  padding: 6px 22px; border-radius: 999px;
+  background: linear-gradient(90deg, #e11d48, #f59e0b 55%, #7c3aed);
+  color: #fff; box-shadow: 0 8px 22px rgba(225, 29, 72, 0.28);
+  border: 0; font: inherit; cursor: default; -webkit-tap-highlight-color: transparent; user-select: none;
+}
+.festival-text {
+  font-family: var(--font-display); font-weight: 700; letter-spacing: 0.03em;
+  font-size: clamp(18px, 5vw, 30px); line-height: 1.15; text-align: center; text-shadow: 0 2px 0 rgba(0,0,0,0.12);
+}
+.festival-icon { font-size: clamp(18px, 4.5vw, 28px); }
+
+.stage-title {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px;
+  line-height: 1.1; font-family: var(--font-display); padding: 4px 0;
+}
+.stage-title-top { font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #b45309; }
+.stage-title-main {
+  font-size: clamp(26px, 7vw, 34px); font-weight: 700;
+  background: linear-gradient(90deg, #e11d48, #f59e0b 55%, #7c3aed); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.stage-title-tag { font-family: var(--font-sans); font-size: 14px; font-weight: 700; font-style: italic; color: #475569; }
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .kiosk-header { width: 75%; gap: clamp(2px, 0.5vh, 8px); } /* centred over the wheel area */
+  .festival-banner { padding: clamp(4px, 0.7vh, 10px) clamp(18px, 2vw, 44px); }
+  .festival-text { font-size: clamp(22px, 2.7vw, 60px); }
+  .festival-icon { font-size: clamp(22px, 2.5vw, 54px); }
+  .kiosk-header .brand-title { font-size: clamp(16px, 1.55vw, 34px); }
+  .kiosk-header .brand-sub { font-size: clamp(11px, 0.85vw, 18px); }
+  .kiosk-header .brand-icon { width: clamp(30px, 2.4vw, 52px); height: clamp(30px, 2.4vw, 52px); font-size: clamp(16px, 1.3vw, 28px); }
+  .kiosk-header .brand-pill { padding: clamp(4px, 0.6vh, 10px) clamp(16px, 1.4vw, 32px) clamp(4px, 0.6vh, 10px) clamp(6px, 0.6vw, 12px); }
+  /* the header is taller now: keep the wheel as big as the space allows */
+  .wheel-wrap { --wheel: min(calc(75vw - 7vw), calc(100dvh - clamp(110px, 16vh, 180px))); }
+
+  .stage-title { padding: clamp(2px, 0.5vh, 8px) 0; }
+  .stage-title-top { font-size: clamp(11px, 0.95vw, 20px); }
+  .stage-title-main { font-size: clamp(22px, 2.05vw, 46px); }
+  .stage-title-tag { font-size: clamp(11px, 0.95vw, 21px); }
+}
+
+/* keep the festival banner crisp (not dimmed) while a prize animation is playing */
+@media (min-width: 900px) and (orientation: landscape) {
+  .kiosk-header { position: relative; z-index: 70; }
 }

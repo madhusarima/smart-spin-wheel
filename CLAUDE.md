@@ -28,3 +28,4 @@ do ALL of this without asking again:
 - Never commit `data/*.db`. Default PINs 1234 / 2026 must be changed by the organiser.
 - Admin → Prizes & Stock: each prize card has − / + (wheel slices, 1–8), Hide/Show (take off the wheel without deleting), Edit, ✕ (delete).
 - Layout: wheel left 3/4, name + spin + QR card right 1/4 on landscape screens ≥ 900px (TV/monitor); stacked on phones/portrait.
+- Header: the gradient "Vijayawada Book Festival 2026" banner above the wheel is ALSO the hidden Admin trigger (tap 5x or Ctrl+Shift+A). Right column above the QR card: "Organized by / Abhyasa Vidyalayam / Where Learning is a Joyful Experience". The 3-step explanation was removed on request.
