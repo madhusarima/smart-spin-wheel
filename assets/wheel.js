@@ -68,6 +68,7 @@
   // 'match' is tested against the prize id + name. Put the image in assets/chars/.
   const CELEBRATIONS = [
     // gif: your animated file (used if present, it keeps its own motion); src: still-image fallback (gets the code dance)
+    { match: /crown/i, gif: './assets/chars/crown.webp', src: './assets/chars/crown.webp', caption: 'You won a Crown! 👑' },
     { match: /mask/i, gif: './assets/chars/mask.gif', src: './assets/chars/mask.webp', caption: 'You won a Mask! 🎭' }
   ];
   const CELEBRATE_MS = 8000;

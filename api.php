@@ -449,6 +449,16 @@ function initSchema(PDO $pdo): void {
     if ($ver < 3) {
         $pdo->exec("UPDATE prizes SET weight = 50 WHERE id = 'prize_mask'");
         $pdo->exec('PRAGMA user_version = 3');
+        $ver = 3;
+    }
+
+    // One-time migration (v4): add the CROWN prize (deleting it later in Admin will not bring it back).
+    if ($ver < 4) {
+        $pdo->prepare("
+            INSERT OR IGNORE INTO prizes (id, name, label, colour, weight, stock, kind, segments, sort_order, active)
+            VALUES ('prize_crown', 'Paper Crown', 'Crown', '#EC4899', 30, 25, 'special', 1, 6, 1)
+        ")->execute();
+        $pdo->exec('PRAGMA user_version = 4');
     }
 }
 
