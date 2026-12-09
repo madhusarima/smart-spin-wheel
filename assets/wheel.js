@@ -71,7 +71,7 @@
     { match: /crown/i, gif: './assets/chars/crown.webp', src: './assets/chars/crown.webp', caption: 'You won a Crown! 👑' },
     { match: /mask/i, gif: './assets/chars/mask.gif', src: './assets/chars/mask.webp', caption: 'You won a Mask! 🎭' }
   ];
-  const CELEBRATE_MS = 8000;
+  const CELEBRATE_MS = 5000; // how long the animated character stays (milliseconds)
   const celebrateEl = document.getElementById('celebrate');
   const celebrateImg = document.getElementById('celebrate-img');
   const celebrateCaption = document.getElementById('celebrate-caption');
