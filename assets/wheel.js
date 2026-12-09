@@ -73,7 +73,8 @@
     { match: /puppet/i, gif: './assets/chars/puppet.webp', src: './assets/chars/puppet.webp', caption: 'You won a Finger Puppet! 🧸' },
     { match: /\bcap\b/i, gif: './assets/chars/cap.webp', src: './assets/chars/cap.webp', caption: 'You won a Cap! 🎉' },
     { match: /crown/i, gif: './assets/chars/crown.webp', src: './assets/chars/crown.webp', caption: 'You won a Crown! 👑' },
-    { match: /mask/i, gif: './assets/chars/mask.gif', src: './assets/chars/mask.webp', caption: 'You won a Mask! 🎭' }
+    { match: /monkey/i, gif: './assets/chars/monkeymask.webp', src: './assets/chars/monkeymask.webp', caption: 'You won a Monkey Mask! 🐵' },
+    { match: /rabbit|prize_mask\b|fun mask/i, gif: './assets/chars/mask.gif', src: './assets/chars/mask.webp', caption: 'You won a Rabbit Mask! 🐰' }
   ];
   const CELEBRATE_MS = 5000; // how long the animated character stays (milliseconds)
   const celebrateEl = document.getElementById('celebrate');

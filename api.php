@@ -489,6 +489,19 @@ function initSchema(PDO $pdo): void {
             VALUES ('prize_ringpuppet', 'Ring Puppet', 'Ring Puppet', '#84CC16', 30, 25, 'special', 1, 9, 1)
         ")->execute();
         $pdo->exec('PRAGMA user_version = 7');
+        $ver = 7;
+    }
+
+    // One-time migration (v8): the original "Fun Mask" is the RABBIT Mask; add the MONKEY Mask prize.
+    // Renames only if the organiser has not already changed the names; deleting the Monkey Mask later will not bring it back.
+    if ($ver < 8) {
+        $pdo->exec("UPDATE prizes SET name = 'Rabbit Mask' WHERE id = 'prize_mask' AND name = 'Fun Mask'");
+        $pdo->exec("UPDATE prizes SET label = 'Rabbit Mask' WHERE id = 'prize_mask' AND label = 'Mask'");
+        $pdo->prepare("
+            INSERT OR IGNORE INTO prizes (id, name, label, colour, weight, stock, kind, segments, sort_order, active)
+            VALUES ('prize_monkeymask', 'Monkey Mask', 'Monkey Mask', '#A16207', 30, 25, 'special', 1, 10, 1)
+        ")->execute();
+        $pdo->exec('PRAGMA user_version = 8');
     }
 }
 
