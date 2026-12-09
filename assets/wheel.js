@@ -80,14 +80,26 @@
   let celebrateTimer = null;
   const nextTurnBtn = document.getElementById('next-turn-btn');
 
+  // Preload every character once, so wins show instantly from the browser cache (no download, no flash).
+  CELEBRATIONS.forEach(function (c) {
+    [c.gif, c.src].forEach(function (u) { if (u) { const im = new Image(); im.src = u; } });
+  });
+
+  let celebrateToken = 0;
+
   function hideCelebration() {
     clearTimeout(celebrateTimer);
+    celebrateToken++; // cancels any character still loading
     if (window.SSWSound) window.SSWSound.stopFunnyMusic();
     if (!celebrateEl || celebrateEl.classList.contains('hidden')) return;
     celebrateEl.classList.add('leaving');
+    const myToken = celebrateToken;
     setTimeout(function () {
+      if (myToken !== celebrateToken) return; // a new celebration already started
       celebrateEl.classList.add('hidden');
       celebrateEl.classList.remove('leaving');
+      const old = document.getElementById('celebrate-img');
+      if (old) old.removeAttribute('src'); // never leave the last prize's animation behind
     }, 500);
   }
 
@@ -96,25 +108,46 @@
     const key = (prize.id || '') + ' ' + (prize.name || '');
     const hit = CELEBRATIONS.find(function (c) { return c.match.test(key); });
     if (!hit) return false;
-    celebrateEl.classList.remove('is-gif');
-    celebrateImg.onerror = null;
-    if (hit.gif) {
-      // try the animated GIF first; if the file isn't there, fall back to the still + code dance
-      celebrateImg.onerror = function () { celebrateImg.onerror = null; celebrateEl.classList.remove('is-gif'); celebrateImg.src = hit.src; };
-      celebrateEl.classList.add('is-gif');
-      celebrateImg.src = hit.gif + '?v=' + Date.now(); // restart the GIF from frame 1 each win
-    } else {
-      celebrateImg.src = hit.src;
-    }
-    celebrateCaption.textContent = hit.caption;
-    celebrateEl.classList.remove('hidden', 'leaving');
-    // restart CSS animations on every win
-    celebrateEl.style.animation = 'none';
-    void celebrateEl.offsetWidth;
-    celebrateEl.style.animation = '';
-    if (config.soundEnabled && window.SSWSound) window.SSWSound.startFunnyMusic(CELEBRATE_MS / 1000 + 1);
+
+    const myToken = ++celebrateToken;
     clearTimeout(celebrateTimer);
-    celebrateTimer = setTimeout(hideCelebration, CELEBRATE_MS);
+
+    // Always use a FRESH <img>: it starts the animation from frame 1 and can never show the previous prize.
+    function reveal(img, isGif) {
+      if (myToken !== celebrateToken) return;
+      const old = document.getElementById('celebrate-img');
+      img.id = 'celebrate-img';
+      img.alt = '';
+      img.draggable = false;
+      old.parentNode.replaceChild(img, old);
+      celebrateEl.classList.toggle('is-gif', isGif);
+      celebrateCaption.textContent = hit.caption;
+      celebrateEl.classList.remove('hidden', 'leaving');
+      // restart CSS animations on every win
+      celebrateEl.style.animation = 'none';
+      void celebrateEl.offsetWidth;
+      celebrateEl.style.animation = '';
+      if (config.soundEnabled && window.SSWSound) window.SSWSound.startFunnyMusic(CELEBRATE_MS / 1000 + 1);
+      celebrateTimer = setTimeout(hideCelebration, CELEBRATE_MS);
+    }
+
+    function giveUp() { // character could not load: still celebrate with the normal win chime
+      if (myToken === celebrateToken && config.soundEnabled && window.SSWSound) window.SSWSound.playWin(true);
+    }
+
+    function load(url, isGif, onFail) {
+      const img = new Image();
+      img.onload = function () { reveal(img, isGif); };
+      img.onerror = onFail || giveUp;
+      img.src = url;
+    }
+
+    // animated file first; if it is missing fall back to the still image (gets the code dance)
+    if (hit.gif) {
+      load(hit.gif, true, function () { if (hit.src && hit.src !== hit.gif) load(hit.src, false); else giveUp(); });
+    } else {
+      load(hit.src, false);
+    }
     return true;
   }
   if (celebrateEl) celebrateEl.addEventListener('click', hideCelebration);
