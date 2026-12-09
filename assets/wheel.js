@@ -235,7 +235,7 @@
       ctx.textBaseline = 'middle';
       const txtCol = contrastText(seg.colour);
       ctx.fillStyle = txtCol;
-      const fontSize = Math.max(13, Math.min(24, Math.round(size * (count <= 8 ? 0.044 : count <= 10 ? 0.038 : 0.033))));
+      const fontSize = Math.max(13, Math.min(46, Math.round(size * (count <= 8 ? 0.044 : count <= 10 ? 0.038 : 0.033))));
       ctx.font = '700 ' + fontSize + 'px Fredoka, system-ui, sans-serif';
       if (txtCol === '#FFFFFF') {
         ctx.shadowColor = 'rgba(15, 23, 42, 0.28)';
@@ -355,6 +355,8 @@
 
   function updatePhaseUi() {
     const te = config.bilingualTelugu;
+    const kioskMain = document.getElementById('kiosk-main');
+    if (kioskMain) kioskMain.dataset.phase = phase; // lets CSS compact the right panel during results
     eventTitleEl.textContent = config.eventTitle;
     document.title = 'Smart Spin Wheel — ' + config.eventTitle;
 

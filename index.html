@@ -24,7 +24,7 @@
     </header>
 
     <!-- Main Exhibition Stage -->
-    <main class="kiosk-main">
+    <main class="kiosk-main" id="kiosk-main">
       <!-- Left: Prize Wheel + Giant Spin CTA -->
       <section class="wheel-col">
         <div class="wheel-wrap">
@@ -37,6 +37,10 @@
           <canvas id="wheel-canvas" class="wheel-canvas" aria-label="Book exhibition prize wheel"></canvas>
         </div>
 
+      </section>
+
+      <!-- Right: Instructions Card OR Winning Token + QR Card -->
+      <section class="stage-col">
         <div class="name-input-box">
           <label for="visitor-name-input" class="name-input-label">Student / Visitor Name <span style="font-weight:500;color:#64748b;">(optional)</span></label>
           <input id="visitor-name-input" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" class="name-input" placeholder="e.g. Suresh" />
@@ -48,10 +52,7 @@
         </button>
 
         <div id="spin-error" class="error-pill hidden" role="alert"></div>
-      </section>
 
-      <!-- Right: Instructions Card OR Winning Token + QR Card -->
-      <section class="stage-col">
         <div id="welcome-card" class="card-panel">
           <span class="pill-tag pill-emerald">🎁 Everyone Wins a Prize!</span>
           <h1 id="welcome-heading" class="welcome-title">Spin &amp; Win Your Book Exhibition Gift!</h1>
