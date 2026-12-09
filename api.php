@@ -442,6 +442,13 @@ function initSchema(PDO $pdo): void {
         $pdo->exec("UPDATE prizes SET weight = 20 WHERE active = 1");
         $pdo->exec("UPDATE settings SET gap_minutes = 0, last_special_prize_at = NULL, last_spin_at = NULL WHERE id = 1");
         $pdo->exec('PRAGMA user_version = 2');
+        $ver = 2;
+    }
+
+    // One-time migration (v3): the MASK is the featured prize — highest chance of all (50 vs 20 each).
+    if ($ver < 3) {
+        $pdo->exec("UPDATE prizes SET weight = 50 WHERE id = 'prize_mask'");
+        $pdo->exec('PRAGMA user_version = 3');
     }
 }
 
