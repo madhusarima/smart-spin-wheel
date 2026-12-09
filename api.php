@@ -459,6 +459,16 @@ function initSchema(PDO $pdo): void {
             VALUES ('prize_crown', 'Paper Crown', 'Crown', '#EC4899', 30, 25, 'special', 1, 6, 1)
         ")->execute();
         $pdo->exec('PRAGMA user_version = 4');
+        $ver = 4;
+    }
+
+    // One-time migration (v5): add the PAPER CAP prize (deleting it later in Admin will not bring it back).
+    if ($ver < 5) {
+        $pdo->prepare("
+            INSERT OR IGNORE INTO prizes (id, name, label, colour, weight, stock, kind, segments, sort_order, active)
+            VALUES ('prize_cap', 'Paper Cap', 'Cap', '#EAB308', 30, 25, 'special', 1, 7, 1)
+        ")->execute();
+        $pdo->exec('PRAGMA user_version = 5');
     }
 }
 
