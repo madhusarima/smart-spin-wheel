@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="theme-color" content="#FFFBF2" />
-  <title>Smart Spin Wheel — Abhyasa Vidyalayam Book Exhibition</title>
+  <title>Abhyasa Vidyalayam Fun Spin Wheel</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="stylesheet" href="./assets/app.css" />
 </head>
@@ -14,11 +14,11 @@
   <div class="kiosk-shell">
     <!-- Top Exhibition Header (Secret 5-tap trigger opens Organiser Admin Panel) -->
     <header class="kiosk-header">
-      <button type="button" id="secret-admin-trigger" class="brand-pill" aria-label="Abhyasa Vidyalayam Book Exhibition">
+      <button type="button" id="secret-admin-trigger" class="brand-pill" aria-label="Abhyasa Vidyalayam Fun Spin Wheel">
         <span class="brand-icon" aria-hidden="true">📖</span>
         <span>
-          <span id="event-title" class="brand-title" style="display:block;">Abhyasa Vidyalayam Book Exhibition</span>
-          <span class="brand-sub" style="display:block;">Smart Spin Wheel • Every Spin Wins a Gift!</span>
+          <span id="event-title" class="brand-title" style="display:block;">Abhyasa Vidyalayam Fun Spin Wheel</span>
+          <span class="brand-sub" style="display:block;">Every Spin Wins a Gift!</span>
         </span>
       </button>
     </header>
@@ -52,6 +52,12 @@
         </button>
 
         <div id="spin-error" class="error-pill hidden" role="alert"></div>
+
+        <!-- Title banner right above the QR / welcome card (shown on TV / monitor layout) -->
+        <div class="stage-title" aria-hidden="true">
+          <span class="stage-title-top">Abhyasa Vidyalayam</span>
+          <span class="stage-title-main">Fun Spin Wheel</span>
+        </div>
 
         <div id="welcome-card" class="card-panel">
           <span class="pill-tag pill-emerald">🎁 Everyone Wins a Prize!</span>

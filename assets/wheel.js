@@ -394,8 +394,8 @@
     const te = config.bilingualTelugu;
     const kioskMain = document.getElementById('kiosk-main');
     if (kioskMain) kioskMain.dataset.phase = phase; // lets CSS compact the right panel during results
-    eventTitleEl.textContent = config.eventTitle;
-    document.title = 'Smart Spin Wheel — ' + config.eventTitle;
+    // header title is fixed: "Abhyasa Vidyalayam Fun Spin Wheel" (the Admin event title is still used in WhatsApp messages)
+    document.title = 'Abhyasa Vidyalayam Fun Spin Wheel';
 
     spinBtn.classList.remove('is-spinning', 'is-locked');
     if (visitorNameInput) {
