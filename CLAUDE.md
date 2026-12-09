@@ -15,6 +15,7 @@ do ALL of this without asking again:
    Never overwrite existing weights/stock in a migration unless asked.
 4. **Add the celebration**: one line in the `CELEBRATIONS` array in `assets/wheel.js`
    (`match` regex on prize id+name, `gif`/`src` path, `caption`). Character stays `CELEBRATE_MS` (5 s) with light funny music.
+   Order matters in `CELEBRATIONS`: put more specific names (e.g. "ring puppet") BEFORE general ones ("puppet").
 5. **Test locally** (php -S, Playwright; force the prize by setting its weight huge in a scratch DB), view screenshots.
 6. Commit to a branch, merge to `main`, push, **deploy** with the Hostinger `hosting_git_deploy-website-repository`
    (user u705956055, domain kagitham.com, directory `wheelz`, branch `main`), then verify live (`?action=wheel`, asset 200).

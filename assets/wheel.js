@@ -68,6 +68,8 @@
   // 'match' is tested against the prize id + name. Put the image in assets/chars/.
   const CELEBRATIONS = [
     // gif: your animated file (used if present, it keeps its own motion); src: still-image fallback (gets the code dance)
+    // NOTE: more specific names must come BEFORE general ones ("ring puppet" before "puppet")
+    { match: /ring\s*puppet/i, gif: './assets/chars/ringpuppet.webp', src: './assets/chars/ringpuppet.webp', caption: 'You won a Ring Puppet! 🦁' },
     { match: /puppet/i, gif: './assets/chars/puppet.webp', src: './assets/chars/puppet.webp', caption: 'You won a Finger Puppet! 🧸' },
     { match: /\bcap\b/i, gif: './assets/chars/cap.webp', src: './assets/chars/cap.webp', caption: 'You won a Cap! 🎉' },
     { match: /crown/i, gif: './assets/chars/crown.webp', src: './assets/chars/crown.webp', caption: 'You won a Crown! 👑' },
