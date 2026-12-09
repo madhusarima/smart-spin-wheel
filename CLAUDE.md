@@ -25,3 +25,5 @@ do ALL of this without asking again:
 - `NEXT TURN` button on the result card frees the wheel immediately (`api.php?action=next_turn`).
 - Public Base URL setting must start with https:// (invalid values are ignored). Leave blank to auto-detect.
 - Never commit `data/*.db`. Default PINs 1234 / 2026 must be changed by the organiser.
+- Admin → Prizes & Stock: each prize card has − / + (wheel slices, 1–8), Hide/Show (take off the wheel without deleting), Edit, ✕ (delete).
+- Layout: wheel left 3/4, name + spin + QR card right 1/4 on landscape screens ≥ 900px (TV/monitor); stacked on phones/portrait.

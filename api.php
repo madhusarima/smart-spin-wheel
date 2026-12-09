@@ -469,6 +469,16 @@ function initSchema(PDO $pdo): void {
             VALUES ('prize_cap', 'Paper Cap', 'Cap', '#EAB308', 30, 25, 'special', 1, 7, 1)
         ")->execute();
         $pdo->exec('PRAGMA user_version = 5');
+        $ver = 5;
+    }
+
+    // One-time migration (v6): add the FINGER PUPPET prize (deleting it later in Admin will not bring it back).
+    if ($ver < 6) {
+        $pdo->prepare("
+            INSERT OR IGNORE INTO prizes (id, name, label, colour, weight, stock, kind, segments, sort_order, active)
+            VALUES ('prize_puppet', 'Finger Puppet', 'Puppet', '#14B8A6', 30, 25, 'special', 1, 8, 1)
+        ")->execute();
+        $pdo->exec('PRAGMA user_version = 6');
     }
 }
 

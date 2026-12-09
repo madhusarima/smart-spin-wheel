@@ -68,6 +68,7 @@
   // 'match' is tested against the prize id + name. Put the image in assets/chars/.
   const CELEBRATIONS = [
     // gif: your animated file (used if present, it keeps its own motion); src: still-image fallback (gets the code dance)
+    { match: /puppet/i, gif: './assets/chars/puppet.webp', src: './assets/chars/puppet.webp', caption: 'You won a Finger Puppet! 🧸' },
     { match: /\bcap\b/i, gif: './assets/chars/cap.webp', src: './assets/chars/cap.webp', caption: 'You won a Cap! 🎉' },
     { match: /crown/i, gif: './assets/chars/crown.webp', src: './assets/chars/crown.webp', caption: 'You won a Crown! 👑' },
     { match: /mask/i, gif: './assets/chars/mask.gif', src: './assets/chars/mask.webp', caption: 'You won a Mask! 🎭' }
@@ -816,7 +817,7 @@
 
       adminContent.innerHTML =
         '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">' +
-          '<div><div style="font-weight:800;">Wheel Prizes, Odds &amp; Stock</div><div style="font-size:12px;color:#64748b;">Sold-out special prizes stay on the wheel and land on a sticker instead.</div></div>' +
+          '<div><div style="font-weight:800;">Wheel Prizes, Odds &amp; Stock</div><div style="font-size:12px;color:#64748b;">Wheel now has <strong>' + d.prizes.filter(function (x) { return x.active; }).reduce(function (n, x) { return n + (x.segments || 1); }, 0) + ' slices</strong>. Use − / + to add or remove slices, Hide to take a prize off the wheel, ✕ to delete it.</div></div>' +
           '<button type="button" id="add-prize-btn" class="btn btn-primary">+ Add Prize</button>' +
         '</div>' +
         formHtml +
@@ -825,18 +826,59 @@
           return '<div class="admin-card" style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;' + (!p.active ? 'opacity:0.6;' : '') + '">' +
             '<div>' +
               '<div style="display:flex;align-items:center;gap:8px;font-weight:800;"><span style="width:18px;height:18px;border-radius:6px;background:' + esc(p.colour) + ';display:inline-block;"></span>' + esc(p.name) + '</div>' +
-              '<div style="font-size:12px;color:#64748b;margin-top:4px;">Label: <strong>' + esc(p.label) + '</strong> • ' + p.segments + ' seg</div>' +
+              '<div style="font-size:12px;color:#64748b;margin-top:4px;">Label: <strong>' + esc(p.label) + '</strong>' + (!p.active ? ' • <strong style="color:#b45309;">Hidden from wheel</strong>' : '') + '</div>' +
+              '<div style="display:flex;align-items:center;gap:6px;margin-top:8px;">' +
+                '<span style="font-size:12px;font-weight:700;color:#334155;">Wheel slices:</span>' +
+                '<button type="button" class="btn btn-secondary btn-seg" data-id="' + esc(p.id) + '" data-delta="-1" style="padding:2px 10px;font-size:16px;line-height:1.2;"' + (p.segments <= 1 ? ' disabled' : '') + ' aria-label="Remove one slice">−</button>' +
+                '<strong style="min-width:18px;text-align:center;">' + p.segments + '</strong>' +
+                '<button type="button" class="btn btn-secondary btn-seg" data-id="' + esc(p.id) + '" data-delta="1" style="padding:2px 10px;font-size:16px;line-height:1.2;"' + (p.segments >= 8 ? ' disabled' : '') + ' aria-label="Add one slice">+</button>' +
+              '</div>' +
               '<div style="font-size:12px;font-weight:700;margin-top:6px;">' +
                 (p.kind === 'special' ? 'Weight: ' + p.weight + ' • Stock: ' + (p.stock ?? 0) : '<span style="color:#059669;">Sticker Fallback • Unlimited</span>') +
               '</div>' +
             '</div>' +
-            '<div style="display:flex;gap:6px;">' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">' +
+              '<button type="button" class="btn btn-secondary btn-toggle-prize" data-id="' + esc(p.id) + '" style="padding:6px 10px;font-size:12px;">' + (p.active ? 'Hide' : 'Show') + '</button>' +
               '<button type="button" class="btn btn-secondary btn-edit-prize" data-id="' + esc(p.id) + '" style="padding:6px 10px;font-size:12px;">Edit</button>' +
               '<button type="button" class="btn btn-danger btn-del-prize" data-id="' + esc(p.id) + '" style="padding:6px 10px;font-size:12px;">✕</button>' +
             '</div>' +
           '</div>';
         }).join('') +
         '</div>';
+
+      // Quick wheel-slice controls: + / − slices per prize, and Hide/Show a prize on the wheel
+      async function savePrizeChange(p, changes) {
+        const m = Object.assign({}, p, changes);
+        const res = await fetch('./api.php?action=admin_prize', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: m.id, name: m.name, label: m.label, colour: m.colour, weight: m.weight, stock: m.stock,
+            kind: m.kind, segments: m.segments, sortOrder: m.sortOrder, active: m.active
+          })
+        });
+        const r = await res.json().catch(function () { return {}; });
+        if (!res.ok || !r.ok) { showAdminToast('err', r.error || 'Could not update the wheel.'); return false; }
+        await loadWheelConfig();
+        await loadAdminSummary();
+        return true;
+      }
+      adminContent.querySelectorAll('.btn-seg').forEach(function (b) {
+        b.addEventListener('click', async function () {
+          const p = d.prizes.find(function (x) { return x.id === b.getAttribute('data-id'); });
+          if (!p) return;
+          const next = Math.max(1, Math.min(8, p.segments + Number(b.getAttribute('data-delta'))));
+          if (next === p.segments) return;
+          if (await savePrizeChange(p, { segments: next })) showAdminToast('ok', p.name + ': ' + next + ' slice' + (next > 1 ? 's' : '') + ' on the wheel.');
+        });
+      });
+      adminContent.querySelectorAll('.btn-toggle-prize').forEach(function (b) {
+        b.addEventListener('click', async function () {
+          const p = d.prizes.find(function (x) { return x.id === b.getAttribute('data-id'); });
+          if (!p) return;
+          if (await savePrizeChange(p, { active: !p.active })) showAdminToast('ok', p.name + (p.active ? ' hidden from the wheel.' : ' is back on the wheel.'));
+        });
+      });
 
       document.getElementById('add-prize-btn').addEventListener('click', function () {
         editingPrize = {
