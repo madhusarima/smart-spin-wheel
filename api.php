@@ -1374,6 +1374,18 @@ try {
         // --------------------------------------------------------------------
         // Admin Reset Test Tokens
         // --------------------------------------------------------------------
+        // Kiosk "NEXT TURN" button: frees the wheel immediately instead of waiting for the spin lock.
+        // Only clears the short spin lock — the special-prize gap timer is NOT touched.
+        // --------------------------------------------------------------------
+        case 'next_turn': {
+            if ($method !== 'POST') respond(['error' => 'Method not allowed'], 405);
+            runTx($pdo, function () use ($pdo) {
+                $pdo->exec('UPDATE settings SET last_spin_at = NULL WHERE id = 1;');
+            });
+            respond(['ok' => true]);
+        }
+
+        // --------------------------------------------------------------------
         case 'admin_reset': {
             if ($method !== 'POST') respond(['error' => 'Method not allowed'], 405);
             requireRole($pdo, 'admin', $sessionSecret);

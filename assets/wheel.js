@@ -75,6 +75,7 @@
   const celebrateImg = document.getElementById('celebrate-img');
   const celebrateCaption = document.getElementById('celebrate-caption');
   let celebrateTimer = null;
+  const nextTurnBtn = document.getElementById('next-turn-btn');
 
   function hideCelebration() {
     clearTimeout(celebrateTimer);
@@ -114,6 +115,19 @@
     return true;
   }
   if (celebrateEl) celebrateEl.addEventListener('click', hideCelebration);
+
+  if (nextTurnBtn) {
+    nextTurnBtn.addEventListener('click', async function () {
+      if (phase !== 'result') return;
+      nextTurnBtn.disabled = true;
+      hideCelebration();
+      if (resetTimer) clearTimeout(resetTimer);
+      try { await fetch('./api.php?action=next_turn', { method: 'POST' }); } catch (_) {}
+      if (visitorNameInput) visitorNameInput.value = '';
+      phase = 'ready';
+      loadWheelConfig();
+    });
+  }
 
   // =========================================================================
   // High-DPI Prize Wheel Renderer
@@ -505,6 +519,12 @@
           phase = 'ready';
           loadWheelConfig();
         }, lockMs);
+
+        // NEXT TURN button: enabled after 2s so an accidental double-tap can't hide the QR at once
+        if (nextTurnBtn) {
+          nextTurnBtn.disabled = true;
+          setTimeout(function () { if (phase === 'result') nextTurnBtn.disabled = false; }, 2000);
+        }
       });
     } catch (_) {
       phase = 'ready';

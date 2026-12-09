@@ -979,3 +979,13 @@ button, a, [role="button"] {
 
 /* A real animated GIF already dances: keep only the landing, skip the code dance */
 .celebrate.is-gif .celebrate-dance { animation: none; }
+
+/* NEXT TURN button on the result card */
+.next-turn-btn {
+  width: 100%; margin-top: 14px; padding: 16px 20px;
+  font-size: 22px; font-weight: 800; letter-spacing: 0.04em;
+  color: #fff; background: #1a1d3b; border-radius: 16px;
+  box-shadow: 0 6px 0 #0b0d22;
+}
+.next-turn-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #0b0d22; }
+.next-turn-btn:disabled { opacity: 0.45; cursor: not-allowed; }
