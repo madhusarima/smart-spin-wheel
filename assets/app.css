@@ -976,3 +976,6 @@ button, a, [role="button"] {
 @media (prefers-reduced-motion: reduce) {
   .celebrate-drop, .celebrate-dance { animation: none; }
 }
+
+/* A real animated GIF already dances: keep only the landing, skip the code dance */
+.celebrate.is-gif .celebrate-dance { animation: none; }

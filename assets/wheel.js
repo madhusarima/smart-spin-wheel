@@ -67,7 +67,8 @@
   // ---- Prize celebration characters: add a line here for each new animated prize ----
   // 'match' is tested against the prize id + name. Put the image in assets/chars/.
   const CELEBRATIONS = [
-    { match: /mask/i, src: './assets/chars/mask.webp', caption: 'You won a Mask! 🎭' }
+    // gif: your animated file (used if present, it keeps its own motion); src: still-image fallback (gets the code dance)
+    { match: /mask/i, gif: './assets/chars/mask.gif', src: './assets/chars/mask.webp', caption: 'You won a Mask! 🎭' }
   ];
   const CELEBRATE_MS = 8000;
   const celebrateEl = document.getElementById('celebrate');
@@ -91,7 +92,16 @@
     const key = (prize.id || '') + ' ' + (prize.name || '');
     const hit = CELEBRATIONS.find(function (c) { return c.match.test(key); });
     if (!hit) return false;
-    celebrateImg.src = hit.src;
+    celebrateEl.classList.remove('is-gif');
+    celebrateImg.onerror = null;
+    if (hit.gif) {
+      // try the animated GIF first; if the file isn't there, fall back to the still + code dance
+      celebrateImg.onerror = function () { celebrateImg.onerror = null; celebrateEl.classList.remove('is-gif'); celebrateImg.src = hit.src; };
+      celebrateEl.classList.add('is-gif');
+      celebrateImg.src = hit.gif + '?v=' + Date.now(); // restart the GIF from frame 1 each win
+    } else {
+      celebrateImg.src = hit.src;
+    }
     celebrateCaption.textContent = hit.caption;
     celebrateEl.classList.remove('hidden', 'leaving');
     // restart CSS animations on every win
