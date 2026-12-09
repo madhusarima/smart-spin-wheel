@@ -793,7 +793,7 @@
               '<div><label class="field-label">Short Wheel Label</label><input id="pf-label" required class="field-input" value="' + esc(ep.label) + '" placeholder="e.g. Big Book" /></div>' +
               '<div><label class="field-label">Prize Type</label><select id="pf-kind" class="field-input"><option value="special"' + (ep.kind === 'special' ? ' selected' : '') + '>Special Prize (limited stock + gap)</option><option value="fallback"' + (ep.kind === 'fallback' ? ' selected' : '') + '>Sticker Fallback (unlimited)</option></select></div>' +
               '<div><label class="field-label">Wheel Segments (1–8)</label><input id="pf-segments" type="number" min="1" max="8" class="field-input" value="' + esc(ep.segments) + '" /></div>' +
-              '<div id="pf-weight-wrap"' + (ep.kind === 'fallback' ? ' class="hidden"' : '') + '><label class="field-label">Chance Weight</label><input id="pf-weight" type="number" min="0" class="field-input" value="' + esc(ep.weight) + '" /></div>' +
+              '<div id="pf-weight-wrap"><label class="field-label">Chance Weight (higher = wins more often)</label><input id="pf-weight" type="number" min="0" class="field-input" value="' + esc(ep.weight) + '" /></div>' +
               '<div id="pf-stock-wrap"' + (ep.kind === 'fallback' ? ' class="hidden"' : '') + '><label class="field-label">Stock Count</label><input id="pf-stock" type="number" min="0" class="field-input" value="' + esc(ep.stock ?? 0) + '" /></div>' +
             '</div>' +
             '<div>' +
@@ -874,7 +874,7 @@
         const kindSel = document.getElementById('pf-kind');
         kindSel.addEventListener('change', function () {
           const isFb = kindSel.value === 'fallback';
-          document.getElementById('pf-weight-wrap').classList.toggle('hidden', isFb);
+          
           document.getElementById('pf-stock-wrap').classList.toggle('hidden', isFb);
         });
         const colInp = document.getElementById('pf-colour');
@@ -891,7 +891,7 @@
             colour: colInp.value,
             kind: kind,
             segments: Number(document.getElementById('pf-segments').value || 1),
-            weight: kind === 'fallback' ? 0 : Number(document.getElementById('pf-weight').value || 0),
+            weight: Number(document.getElementById('pf-weight').value || 0),
             stock: kind === 'fallback' ? null : Number(document.getElementById('pf-stock').value || 0),
             sortOrder: editingPrize.sortOrder || 0,
             active: document.getElementById('pf-active').checked

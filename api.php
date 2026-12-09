@@ -403,7 +403,7 @@ function initSchema(PDO $pdo): void {
         ");
         $stmt->execute([
             'Abhyasa Vidyalayam Book Exhibition',
-            5,
+            0,
             25,
             15,
             '919876543210',
@@ -418,10 +418,10 @@ function initSchema(PDO $pdo): void {
             INSERT INTO prizes (id, name, label, colour, weight, stock, kind, segments, sort_order, active)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
         ");
-        $ins->execute(['prize_big_book', 'Big Story Book', 'Big Book', '#E63946', 10, 10, 'special', 1, 1]);
-        $ins->execute(['prize_notebook', 'Illustrated Notebook', 'Notebook', '#F59E0B', 30, 30, 'special', 1, 2]);
-        $ins->execute(['prize_bookmark', 'Magnetic Bookmark', 'Bookmark', '#2563EB', 60, 60, 'special', 2, 3]);
-        $ins->execute(['prize_sticker', 'Book Lover Sticker', 'Sticker', '#10B981', 0, null, 'fallback', 4, 4]);
+        $ins->execute(['prize_big_book', 'Big Story Book', 'Big Book', '#E63946', 20, 10, 'special', 1, 1]);
+        $ins->execute(['prize_notebook', 'Illustrated Notebook', 'Notebook', '#F59E0B', 20, 30, 'special', 1, 2]);
+        $ins->execute(['prize_bookmark', 'Magnetic Bookmark', 'Bookmark', '#2563EB', 20, 60, 'special', 2, 3]);
+        $ins->execute(['prize_sticker', 'Book Lover Sticker', 'Sticker', '#10B981', 20, null, 'fallback', 4, 4]);
     }
 
     // One-time migration (v1): add the MASK prize to databases created earlier.
@@ -433,6 +433,15 @@ function initSchema(PDO $pdo): void {
             VALUES ('prize_mask', 'Fun Mask', 'Mask', '#8B5CF6', 25, 25, 'special', 1, 5, 1)
         ")->execute();
         $pdo->exec('PRAGMA user_version = 1');
+        $ver = 1;
+    }
+
+    // One-time migration (v2): reset odds so EVERY prize (incl. sticker) has an equal random chance,
+    // and remove the gap that forced stickers between special prizes. Adjust freely later in Admin.
+    if ($ver < 2) {
+        $pdo->exec("UPDATE prizes SET weight = 20 WHERE active = 1");
+        $pdo->exec("UPDATE settings SET gap_minutes = 0, last_special_prize_at = NULL, last_spin_at = NULL WHERE id = 1");
+        $pdo->exec('PRAGMA user_version = 2');
     }
 }
 
@@ -595,26 +604,36 @@ try {
                     }
                 }
 
+                // Every prize with odds (weight > 0) takes part in ONE random draw.
+                // Special prizes need stock and an open gap; fallback prizes (stickers) are unlimited.
                 $chosen = $fallback;
-                if ($gapPassed) {
-                    $eligible = array_values(array_filter(
-                        $activePrizes,
-                        fn($p) => $p['kind'] === 'special' && ((int)($p['stock'] ?? 0)) > 0 && ((int)$p['weight']) > 0
-                    ));
-
-                    if (!empty($eligible)) {
-                        $totalWeight = array_sum(array_map(fn($p) => (int)$p['weight'], $eligible));
-                        $roll = random_int(0, $totalWeight - 1);
-                        $picked = $eligible[0];
-                        foreach ($eligible as $cand) {
-                            $w = (int)$cand['weight'];
-                            if ($roll < $w) {
-                                $picked = $cand;
-                                break;
-                            }
-                            $roll -= $w;
+                $eligible = array_values(array_filter(
+                    $activePrizes,
+                    function ($p) use ($gapPassed) {
+                        if ((int)$p['weight'] <= 0) return false;
+                        if ($p['kind'] === 'special') {
+                            return $gapPassed && ((int)($p['stock'] ?? 0)) > 0;
                         }
+                        return true;
+                    }
+                ));
 
+                if (!empty($eligible)) {
+                    $totalWeight = array_sum(array_map(fn($p) => (int)$p['weight'], $eligible));
+                    $roll = random_int(0, $totalWeight - 1);
+                    $picked = $eligible[0];
+                    foreach ($eligible as $cand) {
+                        $w = (int)$cand['weight'];
+                        if ($roll < $w) {
+                            $picked = $cand;
+                            break;
+                        }
+                        $roll -= $w;
+                    }
+
+                    if ($picked['kind'] !== 'special') {
+                        $chosen = $picked; // sticker: unlimited, no stock change, gap timer untouched
+                    } else {
                         $dec = $pdo->prepare('UPDATE prizes SET stock = stock - 1 WHERE id = ? AND stock > 0');
                         $dec->execute([$picked['id']]);
                         if ($dec->rowCount() === 1) {
@@ -1294,7 +1313,7 @@ try {
             $active = array_key_exists('active', $body) ? (bool)$body['active'] : true;
             $segments = max(1, min(8, (int)($body['segments'] ?? 1)));
             $sortOrder = (int)($body['sortOrder'] ?? 0);
-            $weight = $kind === 'fallback' ? 0 : max(0, (int)($body['weight'] ?? 10));
+            $weight = max(0, (int)($body['weight'] ?? 10));
             $stock = $kind === 'fallback' ? null : max(0, (int)($body['stock'] ?? 0));
 
             if ($name === '' || $label === '') {
