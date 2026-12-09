@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <title>Gift Counter Live Queue — Abhyasa Vidyalayam</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="./assets/app.css" />
+</head>
+<body class="counter-body">
+  <!-- PIN Sign-In Gate -->
+  <div id="counter-login-view" style="min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:16px;">
+    <div class="modal-pin card-enter">
+      <div style="text-align:center;margin-bottom:20px;">
+        <div style="width:56px;height:56px;border-radius:18px;background:#059669;color:#fff;font-size:28px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;">🔒</div>
+        <h1 class="font-display" style="margin:0 0 4px;font-size:24px;">Gift Counter Sign-In</h1>
+        <div style="font-size:13px;color:#64748b;">Abhyasa Vidyalayam Book Exhibition • Staff Queue</div>
+      </div>
+      <form id="counter-pin-form">
+        <label class="field-label" for="counter-pin-input">Enter Counter PIN</label>
+        <input id="counter-pin-input" type="password" inputmode="numeric" enterkeyhint="go" placeholder="••••" class="field-input" style="text-align:center;font-size:28px;letter-spacing:0.35em;font-weight:800;margin-bottom:12px;" />
+        <div id="counter-pin-error" class="error-pill hidden" style="margin-bottom:12px;"></div>
+        <button type="submit" id="counter-pin-submit" class="btn give-btn" style="width:100%;font-size:18px;">Open Live Counter</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Live Queue App -->
+  <div id="counter-app-view" class="hidden">
+    <header class="counter-topbar">
+      <div class="counter-inner">
+        <div class="counter-head-row">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <span class="brand-icon" style="width:36px;height:36px;border-radius:12px;font-size:18px;">📖</span>
+            <div style="min-width:0;">
+              <h1 class="font-display" style="margin:0;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Gift Counter Live Queue</h1>
+              <div style="font-size:12px;font-weight:700;color:#64748b;">
+                <span style="color:#059669;">● Live (1.5s)</span>
+                <span> • </span>
+                <span id="counter-waiting-count" class="tabular">0 waiting</span>
+                <span> • </span>
+                <span id="counter-given-count" class="tabular" style="color:#059669;">0 given</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="counter-refresh-btn" class="btn btn-secondary" aria-label="Refresh">↻</button>
+            <button type="button" id="counter-logout-btn" class="btn btn-secondary" aria-label="Sign out">Sign out</button>
+          </div>
+        </div>
+
+        <div id="counter-stock-strip" class="stock-strip"></div>
+
+        <div style="position:relative;">
+          <input id="counter-search-input" type="search" enterkeyhint="search" class="search-input" placeholder="Search token (e.g. 104 or AV-104), name, or phone..." />
+        </div>
+      </div>
+    </header>
+
+    <main class="counter-main">
+      <div id="counter-banner" class="hidden"></div>
+
+      <section id="counter-search-panel" class="admin-card hidden" style="border:2px solid #c7d2fe;"></section>
+
+      <div class="alert-box alert-amber" style="margin-top:0;font-weight:600;">
+        🎁 Compare the <strong>phone number below</strong> with the <strong>WhatsApp sender</strong>, and hand over the <strong>prize shown here</strong>.
+      </div>
+
+      <div id="counter-queue-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </main>
+  </div>
+
+  <script src="./assets/counter.js"></script>
+</body>
+</html>

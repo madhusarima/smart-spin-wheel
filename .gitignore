@@ -1,0 +1,11 @@
+# Live SQLite database & session secret on Hostinger (NEVER commit or overwrite)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite*
+data/.session_secret
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,42 @@
+========================================================================
+  SMART SPIN WHEEL — HOSTINGER UPLOAD GUIDE (Abhyasa Vidyalayam)
+========================================================================
+
+ZERO database setup needed! Just upload and open in a browser.
+(Uses Hostinger's built-in PHP 8 + SQLite automatically inside /data/.)
+
+STEP 1: Upload to Hostinger
+  1. Log in to Hostinger hPanel -> Files -> File Manager.
+  2. Open "public_html" (or create a subfolder like "public_html/spin").
+  3. Click Upload -> upload "smart-spin-wheel-hostinger.zip"
+     -> Right-click the ZIP -> Extract -> extract all files into that folder.
+     (Make sure index.html, api.php, claim.html, counter.html, .htaccess,
+      assets/, and data/ sit directly inside your chosen folder.)
+
+STEP 2: Verify Server Health (optional 5-second check)
+  Visit: https://yourdomain.com/api.php?action=health
+  (or https://yourdomain.com/spin/api.php?action=health)
+  You should see: {"ok":true,"php":"8.x","pdo_sqlite":true,"dataWritable":true}
+
+STEP 3: Open the 3 Screens
+  - Wheel Screen (Exhibition TV / Tablet):
+      https://yourdomain.com/
+  - Counter Staff Page (Staff Phones / Tablets):
+      https://yourdomain.com/counter.html   (or /counter)
+  - Hidden Organiser Admin Panel:
+      Tap the "Abhyasa Vidyalayam" badge at the top of the Wheel screen
+      5 TIMES rapidly (or press Ctrl+Shift+A on a keyboard).
+
+DEFAULT PINs (Change immediately in Admin -> Rules & PINs!):
+  - Counter Staff PIN : 1234
+  - Organiser Admin PIN: 2026
+
+BEFORE OPENING THE EXHIBITION:
+  1. Open Admin -> Rules & PINs -> set your real Counter WhatsApp Number
+     (e.g. 919876543210), Gap minutes, Spin Lock seconds, and new PINs.
+  2. Open Admin -> Prizes & Stock -> set your real prize names, odds,
+     and stock counts.
+  3. Test one full spin -> scan QR -> send WhatsApp -> tap Given on Counter.
+  4. Click "Clear Test Spins & Tokens" in Admin -> Rules & PINs before
+     visitors arrive!
+========================================================================

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#FFFBF2" />
+  <title>Smart Spin Wheel — Abhyasa Vidyalayam Book Exhibition</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="./assets/app.css" />
+</head>
+<body class="exhibition-bg">
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="kiosk-shell">
+    <!-- Top Exhibition Header (Secret 5-tap trigger opens Organiser Admin Panel) -->
+    <header class="kiosk-header">
+      <button type="button" id="secret-admin-trigger" class="brand-pill" aria-label="Abhyasa Vidyalayam Book Exhibition">
+        <span class="brand-icon" aria-hidden="true">📖</span>
+        <span>
+          <span id="event-title" class="brand-title" style="display:block;">Abhyasa Vidyalayam Book Exhibition</span>
+          <span class="brand-sub" style="display:block;">Smart Spin Wheel • Every Spin Wins a Gift!</span>
+        </span>
+      </button>
+    </header>
+
+    <!-- Main Exhibition Stage -->
+    <main class="kiosk-main">
+      <!-- Left: Prize Wheel + Giant Spin CTA -->
+      <section class="wheel-col">
+        <div class="wheel-wrap">
+          <div id="wheel-pointer" class="wheel-pointer" aria-hidden="true">
+            <svg width="46" height="58" viewBox="0 0 46 58" fill="none">
+              <path d="M23 55L5.5 21.5C2.5 15.8 6.6 8.5 13.1 8.5H32.9C39.4 8.5 43.5 15.8 40.5 21.5L23 55Z" fill="#E63946" stroke="#FFFBF2" stroke-width="3.5" stroke-linejoin="round"/>
+              <circle cx="23" cy="18" r="5.5" fill="#FDE68A" stroke="#1A1D3B" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <canvas id="wheel-canvas" class="wheel-canvas" aria-label="Book exhibition prize wheel"></canvas>
+        </div>
+
+        <div class="name-input-box">
+          <label for="visitor-name-input" class="name-input-label">Student / Visitor Name <span style="font-weight:500;color:#64748b;">(optional)</span></label>
+          <input id="visitor-name-input" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" class="name-input" placeholder="e.g. Suresh" />
+        </div>
+
+        <button type="button" id="spin-btn" class="btn btn-lift spin-btn">
+          <span id="spin-btn-label">SPIN THE WHEEL!</span>
+          <span id="spin-btn-te" class="telugu-sub hidden">చక్రం తిప్పండి!</span>
+        </button>
+
+        <div id="spin-error" class="error-pill hidden" role="alert"></div>
+      </section>
+
+      <!-- Right: Instructions Card OR Winning Token + QR Card -->
+      <section class="stage-col">
+        <div id="welcome-card" class="card-panel">
+          <span class="pill-tag pill-emerald">🎁 Everyone Wins a Prize!</span>
+          <h1 id="welcome-heading" class="welcome-title">Spin &amp; Win Your Book Exhibition Gift!</h1>
+          <p id="welcome-desc" class="welcome-desc">
+            Tap the big red button to spin the wheel. Every child walks away with a gift!
+          </p>
+          <div class="step-list">
+            <div class="step-row">
+              <div class="step-badge">1</div>
+              <div>
+                <div class="step-title">Tap Spin on this screen</div>
+                <div class="step-desc">Watch the wheel stop on your prize.</div>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-badge">2</div>
+              <div>
+                <div class="step-title">Scan the QR code with your phone</div>
+                <div class="step-desc">WhatsApp opens automatically with your gift message!</div>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-badge">3</div>
+              <div>
+                <div class="step-title">Tap Send on WhatsApp &amp; collect!</div>
+                <div class="step-desc">Show your WhatsApp message at the gift counter.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="result-card" class="card-panel win-card card-enter hidden">
+          <span id="win-pill" class="pill-tag pill-amber">✨ You Won!</span>
+          <div id="win-prize-name" class="win-prize">Book Lover Sticker</div>
+
+          <div class="token-box">
+            <div id="win-token-label" class="token-box-label">Token Number</div>
+            <div id="win-token-number" class="token-box-num tabular">AV-101</div>
+          </div>
+
+          <div id="win-qr-holder" class="qr-frame" aria-label="QR code to claim your prize"></div>
+          <div id="win-qr-prompt" class="qr-prompt">Scan this QR code on your phone</div>
+          <div id="win-qr-prompt-te" class="telugu-sub hidden" style="color:#475569;">మీ ఫోన్‌తో ఈ QR కోడ్ స్కాన్ చేయండి</div>
+
+          <div class="mini-steps">
+            <div class="mini-step">1. Scan QR code</div>
+            <div class="mini-step">2. Send WhatsApp</div>
+            <div class="mini-step">3. Collect gift</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Hidden Organiser Admin Modal -->
+  <div id="admin-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Organiser Admin Panel">
+    <!-- PIN Gate -->
+    <div id="admin-pin-box" class="modal-pin card-enter">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <div>
+          <div class="font-display" style="font-size:22px;font-weight:700;">Organiser Panel</div>
+          <div style="font-size:12px;color:#64748b;">Enter Admin PIN to unlock settings</div>
+        </div>
+        <button type="button" id="admin-pin-close" class="btn btn-secondary" style="padding:6px 12px;">✕</button>
+      </div>
+      <form id="admin-pin-form">
+        <label class="field-label" for="admin-pin-input">Admin PIN</label>
+        <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="••••" class="field-input" style="text-align:center;font-size:26px;letter-spacing:0.35em;font-weight:800;margin-bottom:12px;" />
+        <div id="admin-pin-error" class="error-pill hidden" style="margin-bottom:12px;"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:14px;font-size:16px;">Unlock Admin Settings</button>
+      </form>
+    </div>
+
+    <!-- Full Admin Dashboard -->
+    <div id="admin-dashboard" class="modal-admin card-enter hidden">
+      <div class="admin-header">
+        <div>
+          <div class="font-display" style="font-size:20px;font-weight:700;">Organiser Settings</div>
+          <div id="admin-subtitle" style="font-size:12px;color:#64748b;">Abhyasa Vidyalayam Book Exhibition • Hostinger SQLite</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="admin-refresh-btn" class="btn btn-secondary">↻ Refresh</button>
+          <button type="button" id="admin-logout-btn" class="btn btn-secondary">Lock</button>
+          <button type="button" id="admin-close-btn" class="btn btn-primary" style="background:#1a1d3b;">Back to Wheel</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="btn tab-btn active" data-tab="summary">Summary</button>
+        <button type="button" class="btn tab-btn" data-tab="prizes">Prizes &amp; Stock</button>
+        <button type="button" class="btn tab-btn" data-tab="settings">Rules &amp; PINs</button>
+        <button type="button" class="btn tab-btn" data-tab="staff">Counter Staff</button>
+      </div>
+
+      <div id="admin-toast" class="hidden" style="margin:12px 18px 0;"></div>
+      <div id="admin-content" class="admin-body"></div>
+    </div>
+  </div>
+
+  <script src="./assets/qrcode.js"></script>
+  <script src="./assets/sound.js"></script>
+  <script src="./assets/wheel.js"></script>
+</body>
+</html>

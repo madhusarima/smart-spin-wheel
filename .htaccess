@@ -1,0 +1,19 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Block direct access to database, private data directory & Git metadata
+  RewriteRule ^data/ - [F,L]
+  RewriteRule ^\.git - [F,L]
+  RewriteRule ^\.gitignore$ - [F,L]
+
+  # Optional friendly routes (direct .html URLs also work everywhere)
+  RewriteRule ^counter/?$ counter.html [L,QSA]
+  RewriteRule ^claim/([A-Za-z0-9_-]+)/?$ claim.html?key=$1 [L,QSA]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
