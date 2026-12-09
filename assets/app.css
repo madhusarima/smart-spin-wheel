@@ -923,3 +923,56 @@ button, a, [role="button"] {
 .st-claimed { background: #e0f2fe; color: #075985; }
 .st-issued { background: #fef3c7; color: #92400e; }
 .st-expired { background: #e2e8f0; color: #475569; }
+
+/* ---------- Prize celebration character (lands in, then dances) ---------- */
+.celebrate {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 55%, rgba(255,251,242,0.92), rgba(255,251,242,0.55) 70%);
+  cursor: pointer;
+  animation: celFadeIn 300ms ease-out both;
+}
+.celebrate.hidden { display: none; }
+.celebrate.leaving { animation: celFadeOut 500ms ease-in both; }
+.celebrate-stage { position: relative; display: flex; flex-direction: column; align-items: center; }
+.celebrate-caption {
+  font-family: inherit; font-weight: 800; font-size: clamp(28px, 5vw, 56px);
+  color: #7c3aed; text-align: center; margin-bottom: 4px;
+  opacity: 0; animation: celCaption 500ms ease-out 900ms both;
+}
+.celebrate-drop {
+  animation: celLand 1000ms cubic-bezier(.3,.7,.4,1) both;
+  transform-origin: 50% 100%;
+}
+.celebrate-dance {
+  animation: celDance 1100ms ease-in-out 1000ms infinite;
+  transform-origin: 50% 100%;
+}
+.celebrate-dance img {
+  display: block; height: min(62vh, 520px); width: auto; user-select: none; -webkit-user-drag: none;
+}
+.celebrate-shadow {
+  width: min(200px, 30vw); height: 18px; border-radius: 50%; background: rgba(26,29,59,0.18);
+  margin-top: -14px; animation: celShadow 1000ms ease-in both;
+}
+@keyframes celLand {
+  0%   { transform: translateY(-110vh) rotate(-8deg) scale(1,1); }
+  55%  { transform: translateY(0) rotate(0) scale(1.12,0.86); }
+  70%  { transform: translateY(-9vh) scale(0.95,1.07); }
+  85%  { transform: translateY(0) scale(1.05,0.94); }
+  100% { transform: translateY(0) scale(1,1); }
+}
+@keyframes celDance {
+  0%   { transform: translateY(0) rotate(-5deg); }
+  25%  { transform: translateY(-5vh) rotate(0deg) scale(1.03,0.98); }
+  50%  { transform: translateY(0) rotate(5deg); }
+  75%  { transform: translateY(-5vh) rotate(0deg) scale(1.03,0.98); }
+  100% { transform: translateY(0) rotate(-5deg); }
+}
+@keyframes celShadow { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: scale(1); } }
+@keyframes celCaption { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
+@keyframes celFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes celFadeOut { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .celebrate-drop, .celebrate-dance { animation: none; }
+}

@@ -64,6 +64,47 @@
   const winQrHolder = document.getElementById('win-qr-holder');
   const winQrPromptTe = document.getElementById('win-qr-prompt-te');
 
+  // ---- Prize celebration characters: add a line here for each new animated prize ----
+  // 'match' is tested against the prize id + name. Put the image in assets/chars/.
+  const CELEBRATIONS = [
+    { match: /mask/i, src: './assets/chars/mask.webp', caption: 'You won a Mask! 🎭' }
+  ];
+  const CELEBRATE_MS = 8000;
+  const celebrateEl = document.getElementById('celebrate');
+  const celebrateImg = document.getElementById('celebrate-img');
+  const celebrateCaption = document.getElementById('celebrate-caption');
+  let celebrateTimer = null;
+
+  function hideCelebration() {
+    clearTimeout(celebrateTimer);
+    if (window.SSWSound) window.SSWSound.stopFunnyMusic();
+    if (!celebrateEl || celebrateEl.classList.contains('hidden')) return;
+    celebrateEl.classList.add('leaving');
+    setTimeout(function () {
+      celebrateEl.classList.add('hidden');
+      celebrateEl.classList.remove('leaving');
+    }, 500);
+  }
+
+  function showCelebration(prize) {
+    if (!celebrateEl) return false;
+    const key = (prize.id || '') + ' ' + (prize.name || '');
+    const hit = CELEBRATIONS.find(function (c) { return c.match.test(key); });
+    if (!hit) return false;
+    celebrateImg.src = hit.src;
+    celebrateCaption.textContent = hit.caption;
+    celebrateEl.classList.remove('hidden', 'leaving');
+    // restart CSS animations on every win
+    celebrateEl.style.animation = 'none';
+    void celebrateEl.offsetWidth;
+    celebrateEl.style.animation = '';
+    if (config.soundEnabled && window.SSWSound) window.SSWSound.startFunnyMusic(CELEBRATE_MS / 1000 + 1);
+    clearTimeout(celebrateTimer);
+    celebrateTimer = setTimeout(hideCelebration, CELEBRATE_MS);
+    return true;
+  }
+  if (celebrateEl) celebrateEl.addEventListener('click', hideCelebration);
+
   // =========================================================================
   // High-DPI Prize Wheel Renderer
   // =========================================================================
@@ -440,8 +481,10 @@
         phase = 'result';
         updatePhaseUi();
         launchConfetti(data.prize.kind === 'special');
-        if (config.soundEnabled && window.SSWSound) {
-          window.SSWSound.playWin(data.prize.kind === 'special');
+        if (!showCelebration(data.prize)) {
+          if (config.soundEnabled && window.SSWSound) {
+            window.SSWSound.playWin(data.prize.kind === 'special');
+          }
         }
 
         // Silent lock period (never shown as countdown!)

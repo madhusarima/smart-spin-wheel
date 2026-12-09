@@ -421,6 +421,17 @@ function initSchema(PDO $pdo): void {
         $ins->execute(['prize_bookmark', 'Magnetic Bookmark', 'Bookmark', '#2563EB', 60, 60, 'special', 2, 3]);
         $ins->execute(['prize_sticker', 'Book Lover Sticker', 'Sticker', '#10B981', 0, null, 'fallback', 4, 4]);
     }
+
+    // One-time migration (v1): add the MASK prize to databases created earlier.
+    // Uses PRAGMA user_version so a Mask prize deleted later by the organiser is NOT re-created.
+    $ver = (int)$pdo->query('PRAGMA user_version')->fetchColumn();
+    if ($ver < 1) {
+        $pdo->prepare("
+            INSERT OR IGNORE INTO prizes (id, name, label, colour, weight, stock, kind, segments, sort_order, active)
+            VALUES ('prize_mask', 'Fun Mask', 'Mask', '#8B5CF6', 25, 25, 'special', 1, 5, 1)
+        ")->execute();
+        $pdo->exec('PRAGMA user_version = 1');
+    }
 }
 
 initSchema($pdo);
